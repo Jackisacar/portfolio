@@ -62,10 +62,10 @@
   p { max-width: 68ch; }
 
   /* filters */
-  .filters { position: relative; display: inline-flex; gap: .25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; }
+  .filters { position: relative; display: inline-flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; }
   .filters button { background: none; border: 0; color: var(--muted); font: inherit; padding: .5rem .75rem; cursor: pointer; }
   .filters button[aria-pressed="true"] { color: var(--fg); }
-  .indicator { position: absolute; left: 0; bottom: -1px; width: 100px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+  .indicator { position: absolute; left: 0; top: 0; width: 100px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 
   /* cards */
   .cards { display: grid; gap: .75rem; padding: 0; margin: 0; list-style: none; }
@@ -76,9 +76,10 @@
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
   .card:hover::before, .card:focus-within::before { opacity: 1; }
   .head { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
-  h3 { font-size: 1.05rem; margin: 0; display: flex; align-items: center; gap: .6rem; }
-  h3 button { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  h3 button::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 10px; }
+  h3.cat { font-size: 1rem; font-weight: 500; color: var(--muted); margin: 2rem 0 .75rem; }
+  h4 { font-size: 1.05rem; margin: 0; display: flex; align-items: center; gap: .6rem; }
+  h4 button { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  h4 button::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 10px; }
   .card p { margin: .2rem 0 0; }
   .led { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
   .thumb { width: 148px; height: 92px; overflow: hidden; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--border); position: relative; }
@@ -92,7 +93,6 @@
   .flow text { fill: var(--fg); }
   .flow path { fill: none; stroke: #3d4f47; stroke-width: 1.5; }
   .card:hover .flow rect { stroke: var(--accent); }
-  .empty { color: var(--muted); }
   .js .more { display: none; }
   .more { margin-top: .75rem; }
   .links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
@@ -169,104 +169,19 @@
     <h2>Projects</h2>
     <div class="filters" role="group" aria-label="Filter projects" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="active" aria-pressed="false">Active</button>
-      <button type="button" data-filter="shipped" aria-pressed="false">Shipped</button>
-      <button type="button" data-filter="archived" aria-pressed="false">Archived</button>
+      <button type="button" data-filter="school" aria-pressed="false">School</button>
+      <button type="button" data-filter="home" aria-pressed="false">Home</button>
+      <button type="button" data-filter="modding" aria-pressed="false">Minecraft modding</button>
+      <button type="button" data-filter="games" aria-pressed="false">Games</button>
       <span class="indicator" aria-hidden="true"></span>
     </div>
-    <p class="empty" hidden>Nothing is archived yet.</p>
 
+    <div class="group" data-cat="school">
+    <h3 class="cat">School projects</h3>
     <ul class="cards">
-      <li class="card" data-status="active">
+      <li class="card">
         <div class="head"><div>
-          <h3>Core<span class="led" title="Active"></span></h3>
-          <p class="mono muted">2026 · Java, Fabric, Geyser · v5.49.0</p>
-          <p>The server mod behind our Winter SMP.</p>
-        </div></div>
-        <div class="more">
-          <p>It handles player lives, a dungeon zone, a shared enchanting table and a blizzard event.</p>
-          <p>Constraint: Java and Bedrock players join without installing mods, so it can't add new blocks, items or screens.</p>
-          <p>Role: I direct the design and build it with Claude Code.</p>
-        </div>
-      </li>
-
-      <li class="card" data-status="active">
-        <div class="head"><div>
-          <h3>Santa Gift Chests<span class="led" title="Active"></span></h3>
-          <p class="mono muted">2026 · Java, Fabric · v4.0.0</p>
-          <p>Every player gets a private 27-slot gift chest.</p>
-        </div></div>
-        <div class="more">
-          <p>Tagged chests are protected from explosions, pistons, fire and hoppers, and ops can view any player's gifts.</p>
-          <p>Trade-off: clicking a tagged chest opens your own saved inventory, not what is physically in that chest.</p>
-          <p>Role: I direct the design and build it with Claude Code.</p>
-        </div>
-      </li>
-
-      <li class="card" data-status="active">
-        <div class="head"><div>
-          <h3>Music Sync<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="led" title="Active"></span></h3>
-          <p class="mono muted">2026 · Java, Fabric, Spotify</p>
-          <p>A mod designed to match the soundtrack to the fight.</p>
-        </div></div>
-        <div class="more">
-          <p>Constraint: Spotify starts late and can't layer sounds, so there is also a local-file backend.</p>
-          <p>Role: I direct the design and build it with Claude Code.</p>
-        </div>
-      </li>
-
-      <li class="card" data-status="">
-        <div class="head"><div>
-          <h3>Besieged</h3>
-          <p class="mono muted">2026 · Minecraft</p>
-          <p>A Minecraft SMP, with a feedback form for its players.</p>
-        </div></div>
-        <div class="more">
-          <p>Player feedback was collected through a form.</p>
-        </div>
-      </li>
-
-      <li class="card" data-status="active">
-        <div class="head"><div>
-          <h3>Hopper<span class="led" title="Active"></span></h3>
-          <p class="mono muted">2026 · Windows · v2.2.1</p>
-          <p>A voice assistant for my PC.</p>
-        </div></div>
-        <div class="more">
-          <p>It sets reminders, opens apps, takes dictation and explains error messages on screen.</p>
-          <p>Rough edge: it often misreads exact error codes.</p>
-        </div>
-      </li>
-
-      <li class="card" data-status="active">
-        <div class="head"><div>
-          <h3>Drone Wars<span class="led" title="In development"></span></h3>
-          <p class="mono muted">2026 · Roblox, Luau · in development</p>
-          <p>Build a tropical airbase and battle rival islands with drones.</p>
-        </div></div>
-        <div class="more">
-          <p>You build the base, grow a drone fleet and can take control of a drone in flight.</p>
-          <p>Rough edge: splash damage can still hit drones passing over a third island.</p>
-        </div>
-      </li>
-
-      <li class="card" data-status="active">
-        <div class="head"><div>
-          <h3>VEX 7187G<span class="led" title="Active"></span></h3>
-          <p class="mono muted">2026 · Python · VEX V5</p>
-          <p>Drive code for our competition robot's six-motor drivetrain.</p>
-        </div></div>
-        <div class="more">
-          <p>It turns off hot motors while keeping the two sides balanced, and shows drive temperatures on the second controller.</p>
-          <p>Trade-off: that screen only reprints a row when it changes, because updates go over the radio and were causing lag.</p>
-          <p>Role: I write the robot code.</p>
-          <p class="links"><a href="https://github.com/Jackisacar/Vex_26-27" aria-label="VEX 7187G code">code ↗</a></p>
-        </div>
-      </li>
-
-      <li class="card" data-status="active">
-        <div class="head"><div>
-          <h3>Plastic Recycling Center<span class="led" title="Active"></span></h3>
+          <h4>Plastic Recycling Center<span class="led" title="Active"></span></h4>
           <p class="mono muted">2026 · Engineering course</p>
           <p>Turning local plastic waste into usable material.</p>
         </div></div>
@@ -285,87 +200,163 @@
         </svg>
         <div class="more">
           <p>Research, design briefs and shredder design for the planned process.</p>
-          <p>Constraint: it has to produce enough material to be worth the investment.</p>
           <p class="links"><a href="https://github.com/Jackisacar/Engineering-portfolio" aria-label="Recycling center documentation">docs ↗</a></p>
         </div>
       </li>
 
-      <li class="card" data-status="active">
+      <li class="card">
         <div class="head"><div>
-          <h3>Jack's Panel<span class="led" title="Active"></span></h3>
-          <p class="mono muted">2026 · JavaScript, Electron</p>
-          <p>Run Minecraft servers on your own Windows PC.</p>
+          <h4>VEX 7187G<span class="led" title="Active"></span></h4>
+          <p class="mono muted">2026 · Python · VEX V5</p>
+          <p>Code designed for 7187G RECF robotics.</p>
         </div></div>
         <div class="more">
-          <p>Closing the window while a server runs keeps it going in the tray.</p>
-          <p>Rough edge: it can't install whole modpacks yet, and Windows may warn that the app is unsigned.</p>
+          <p class="links"><a href="https://github.com/Jackisacar/Vex_26-27" aria-label="VEX 7187G code">code ↗</a></p>
+        </div>
+      </li>
+    </ul>
+    </div>
+
+    <div class="group" data-cat="home">
+    <h3 class="cat">Home projects</h3>
+    <ul class="cards">
+      <li class="card">
+        <div class="head"><div>
+          <h4>Hopper<span class="led" title="Active"></span></h4>
+          <p class="mono muted">2026 · Windows · v2.2.1</p>
+          <p>A voice assistant for my PC.</p>
+        </div></div>
+        <div class="more">
+          <p>It sets reminders, opens apps, takes dictation and explains error messages on screen.</p>
         </div>
       </li>
 
-      <li class="card" data-status="shipped">
+      <li class="card">
         <div class="head">
           <div>
-            <h3>Jepurady</h3>
+            <h4>Jepurady</h4>
             <p class="mono muted">2026 · TypeScript, React, Vite</p>
             <p>A trivia game host with math and images.</p>
           </div>
           <div class="thumb"><img src="img/jepurady.png" alt="Jepurady start screen" loading="lazy"></div>
         </div>
         <div class="more">
-          <p>Trade-off: there is no server, so games live in your browser and move between computers as <code>.json</code> files.</p>
           <p class="links"><a href="https://jackisacar.github.io/jepurady/" aria-label="Visit Jepurady">visit ↗</a><a href="https://github.com/Jackisacar/jepurady" aria-label="Jepurady code">code ↗</a></p>
         </div>
       </li>
 
-      <li class="card" data-status="shipped">
+      <li class="card">
+        <div class="head"><div>
+          <h4>Party Game Hub</h4>
+          <p class="mono muted">2026 · JavaScript</p>
+          <p>One room, four party games, phones as buzzers.</p>
+        </div></div>
+      </li>
+
+      <li class="card">
+        <div class="head"><div>
+          <h4>Jack's Panel<span class="led" title="Active"></span></h4>
+          <p class="mono muted">2026 · JavaScript, Electron</p>
+          <p>Run Minecraft servers on your own Windows PC.</p>
+        </div></div>
+        <div class="more">
+          <p>Closing the window while a server runs keeps it going in the tray.</p>
+        </div>
+      </li>
+    </ul>
+    </div>
+
+    <div class="group" data-cat="modding">
+    <h3 class="cat">Minecraft modding</h3>
+    <ul class="cards">
+      <li class="card">
+        <div class="head"><div>
+          <h4>Core<span class="led" title="Active"></span></h4>
+          <p class="mono muted">2026 · Java, Fabric, Geyser · v5.49.0</p>
+          <p>The server mod behind our Winter SMP.</p>
+        </div></div>
+        <div class="more">
+          <p>It handles player lives, a dungeon zone, a shared enchanting table and a blizzard event.</p>
+        </div>
+      </li>
+
+      <li class="card">
+        <div class="head"><div>
+          <h4>Gifts<span class="led" title="Active"></span></h4>
+          <p class="mono muted">2026 · Java, Fabric · v4.0.0</p>
+          <p>A Minecraft mod that gives each player their own gift chest.</p>
+        </div></div>
+      </li>
+
+      <li class="card">
+        <div class="head"><div>
+          <h4>Music Sync<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="led" title="Active"></span></h4>
+          <p class="mono muted">2026 · Java, Fabric, Spotify</p>
+          <p>A mod designed to match the soundtrack to the fight.</p>
+        </div></div>
+      </li>
+
+      <li class="card">
+        <div class="head"><div>
+          <h4>Besieged</h4>
+          <p class="mono muted">2026 · Minecraft</p>
+          <p>A Minecraft SMP, with a feedback form for its players.</p>
+        </div></div>
+        <div class="more">
+          <p>Player feedback was collected through a form.</p>
+        </div>
+      </li>
+    </ul>
+    </div>
+
+    <div class="group" data-cat="games">
+    <h3 class="cat">Games</h3>
+    <ul class="cards">
+      <li class="card">
         <div class="head">
           <div>
-            <h3>The Commons</h3>
+            <h4>The Commons</h4>
             <p class="mono muted">2026 · JavaScript, HTML, CSS</p>
             <p>Website for our winter break Minecraft server.</p>
           </div>
           <div class="thumb"><img src="img/commons.webp" alt="A château lit up at night on The Commons server" loading="lazy"></div>
         </div>
         <div class="more">
-          <p>Trade-off: the site is static on GitHub Pages, so saving things like votes relies on a Google Apps Script.</p>
           <p class="links"><a href="https://jackisacar.github.io/winter-smp-site/" aria-label="Visit The Commons">visit ↗</a><a href="https://github.com/Jackisacar/winter-smp-site" aria-label="The Commons code">code ↗</a></p>
         </div>
       </li>
 
-      <li class="card" data-status="shipped">
+      <li class="card">
         <div class="head"><div>
-          <h3>Party Game Hub</h3>
-          <p class="mono muted">2026 · JavaScript</p>
-          <p>One room, four party games, phones as buzzers.</p>
+          <h4>Drone Wars<span class="led" title="In development"></span></h4>
+          <p class="mono muted">2026 · Roblox, Luau · in development</p>
+          <p>Build a tropical airbase and battle rival islands with drones.</p>
         </div></div>
         <div class="more">
-          <p>Trade-off: three games feed a team scoreboard, while the drawing game scores each person.</p>
+          <p>You build the base, grow a drone fleet and can take control of a drone in flight.</p>
         </div>
       </li>
 
-      <li class="card" data-status="shipped">
+      <li class="card">
         <div class="head"><div>
-          <h3>Lethal Launcher</h3>
+          <h4>Lethal Launcher</h4>
           <p class="mono muted">2026 · C# · .NET 8</p>
           <p>A Windows launcher for Lethal Company mod profiles.</p>
         </div></div>
         <div class="more">
-          <p>Constraint: it checks game and loader files, but not Steam sign-in or plugin compatibility.</p>
           <p class="links"><a href="https://github.com/Jackisacar/Lethal-Launcher" aria-label="Lethal Launcher code">code ↗</a></p>
         </div>
       </li>
 
-      <li class="card" data-status="shipped">
+      <li class="card">
         <div class="head"><div>
-          <h3>Lethal Company Modpack</h3>
+          <h4>Lethal Company Modpack</h4>
           <p class="mono muted">2026 · BepInEx</p>
           <p>A custom modpack, including some mods I made.</p>
         </div></div>
-        <div class="more">
-          <p>Role: I put the pack together and made some of its mods.</p>
-        </div>
       </li>
     </ul>
+    </div>
   </section>
 
   <section id="now" data-label="Now">
@@ -405,16 +396,15 @@ document.addEventListener('pointermove', e => {
 });
 
 // Filters
-const filters = $('.filters'), buttons = $$('.filters button'), cards = $$('.card');
+const filters = $('.filters'), buttons = $$('.filters button'), cards = $$('.card'), groups = $$('.group');
 const slide = () => {
   const b = $('.filters [aria-pressed="true"]');
-  $('.indicator').style.transform = `translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth / 100})`;
+  $('.indicator').style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop + b.offsetHeight - 1}px) scaleX(${b.offsetWidth / 100})`;
 };
 filters.hidden = false;
 buttons.forEach(b => b.onclick = () => {
   buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
-  cards.forEach(c => c.hidden = b.dataset.filter !== 'all' && c.dataset.status !== b.dataset.filter);
-  $('.empty').hidden = cards.some(c => !c.hidden);
+  groups.forEach(g => g.hidden = b.dataset.filter !== 'all' && g.dataset.cat !== b.dataset.filter);
   slide(); onScroll();
 });
 document.fonts.ready.then(slide);
@@ -423,7 +413,7 @@ addEventListener('resize', slide);
 // Detail drawer: native <dialog> handles focus and Escape
 const dialog = $('dialog'), detail = $('.detail');
 cards.forEach(card => {
-  const h = card.querySelector('h3'), name = h.firstChild.textContent;
+  const h = card.querySelector('h4'), name = h.firstChild.textContent;
   const open = document.createElement('button');
   open.type = 'button'; open.textContent = name; open.setAttribute('aria-haspopup', 'dialog');
   h.firstChild.replaceWith(open);
