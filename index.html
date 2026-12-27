@@ -3,116 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jack Clouse</title>
-<meta name="description" content="Jack Clouse's projects: code, robotics and engineering.">
+<title>Jack Clouse | Portfolio</title>
+<meta name="description" content="Jack Clouse's portfolio: software, robotics and engineering projects.">
 <style>
-  :root { color-scheme: dark; --bg: #0d1117; --panel: #151b23; --line: #2b3440; --text: #d6dde6; --dim: #93a0ae; --accent: #4ade80; }
-  body { background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; max-width: 56rem; margin: 0 auto; padding: 2rem 1.25rem; }
-  h1, h2, h3, nav, .links, .tags, .prompt { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
-  h1 { font-size: clamp(2rem, 8vw, 3.25rem); margin: 0; color: #fff; }
-  h1::after { content: "_"; color: var(--accent); animation: blink 1s steps(1) infinite; }
-  h2 { margin: 3.5rem 0 1rem; font-size: 1.25rem; }
-  h2::before, .prompt::before { content: "$ "; color: var(--accent); }
-  h3 { margin: 0 0 .25rem; color: #fff; font-size: 1.05rem; }
+  :root { color-scheme: dark; --bg: #0a0e14; --panel: #131a24; --line: #273241; --text: #d6dde6; --dim: #93a0ae; --accent: #4ade80; --accent2: #38bdf8;
+          --mono: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+  h1, h2, h3, nav, .btn, .links, .tags, .prompt, .type { font-family: var(--mono); }
   a { color: var(--accent); }
-  nav a { margin-right: 1.25rem; }
-  header { padding: 3rem 0 0; }
-  .prompt { margin: 0; color: var(--dim); }
-  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); padding: 0; list-style: none; }
-  .cards li { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; display: flex; flex-direction: column; }
-  .cards li:hover, .cards li:focus-within { border-color: var(--accent); }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  nav { position: sticky; top: 0; z-index: 2; background: #0a0e14d9; backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding-block: .75rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+
+  header { position: relative; isolation: isolate; overflow: hidden; min-height: 82vh; display: flex; align-items: center; }
+  header::before { content: ""; position: absolute; inset: -40px; z-index: -2;
+    background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 40px;
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%); animation: drift 6s linear infinite; }
+  header::after { content: ""; position: absolute; z-index: -1; width: 34rem; height: 34rem; border-radius: 50%; right: -8rem; top: -8rem;
+    background: radial-gradient(circle, #38bdf840, #4ade8020 45%, transparent 70%); animation: float 9s ease-in-out infinite alternate; }
+  h1 { font-size: clamp(2.75rem, 12vw, 6.5rem); line-height: 1.05; margin: .25rem 0 1rem;
+    background: linear-gradient(100deg, #fff 20%, var(--accent), var(--accent2), #fff 80%) 0 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite alternate; }
+  .prompt { color: var(--dim); margin: 0; }
+  .prompt::before, h2::before { content: "$ "; color: var(--accent); }
+  .type { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 100%; vertical-align: bottom; border-right: .6ch solid var(--accent);
+    font-size: clamp(.8rem, 3.6vw, 1.15rem); width: 37ch; animation: type 2.5s steps(36) .3s backwards; }
+  .btn { display: inline-block; margin: 2rem .75rem 0 0; padding: .65rem 1.25rem; border: 1px solid var(--accent); border-radius: .4rem; text-decoration: none; }
+  .btn.solid { background: var(--accent); color: #07110b; font-weight: 700; }
+  .btn:hover { box-shadow: 0 0 24px #4ade8066; }
+
+  h2 { font-size: 1.75rem; margin: 5rem 0 .25rem; color: #fff; }
+  .lead { color: var(--dim); margin: 0 0 1.5rem; }
+  .cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); padding: 0; margin: 0; list-style: none; }
+  .cards li { --x: 50%; --y: 0%; background: radial-gradient(18rem at var(--x) var(--y), #4ade801f, transparent 70%), var(--panel);
+    border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; display: flex; flex-direction: column; transition: translate .2s, border-color .2s, box-shadow .2s; }
+  .cards li:hover, .cards li:focus-within { translate: 0 -6px; border-color: var(--accent); box-shadow: 0 12px 32px #0009; }
   .cards img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
-  .body { padding: 1rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+  .cards img.diagram { object-fit: contain; object-position: center; background: #fff; }
+  .body { padding: 1.1rem 1.35rem; display: flex; flex-direction: column; flex: 1; }
+  h3 { margin: 0 0 .35rem; color: #fff; font-size: 1.1rem; }
   .body p { margin: 0 0 .75rem; }
-  .tags { color: var(--dim); font-size: .85rem; margin-top: auto !important; }
-  .links { margin: 0 !important; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: auto 0 0; }
+  .cards .tags li { background: none; border-radius: 1rem; padding: 0 .65rem; font-size: .8rem; color: var(--dim); display: block; translate: none; box-shadow: none; border-color: var(--line); }
+  .links { margin: .75rem 0 0 !important; }
   .links a { margin-right: 1rem; }
-  footer { margin-top: 3.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--dim); }
-  @keyframes blink { 50% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { h1::after { animation: none; } }
+  footer { margin-top: 5rem; border-top: 1px solid var(--line); padding-block: 1.5rem; color: var(--dim); }
+
+  @keyframes drift { to { translate: 40px 40px; } }
+  @keyframes float { to { translate: -6rem 5rem; scale: 1.15; } }
+  @keyframes shine { to { background-position: 100% 0; } }
+  @keyframes type { from { width: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(3rem); } }
+  @supports (animation-timeline: view()) {
+    main section { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 14rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<nav aria-label="Page sections"><a href="#about">about</a><a href="#projects">projects</a><a href="#contact">contact</a></nav>
+<nav aria-label="Page sections"><div class="wrap">
+  <a href="#about">about</a><a href="#school">school</a><a href="#home">home</a><a href="#games">games</a><a href="#contact">contact</a>
+</div></nav>
+
 <header>
-  <p class="prompt">whoami</p>
-  <h1>Jack Clouse</h1>
-  <p>I write code and build things. Who is JSON?</p>
+  <div class="wrap">
+    <p class="prompt">whoami</p>
+    <h1>Jack Clouse</h1>
+    <span class="type">Programmer · Robotics · Engineering</span>
+    <p><a class="btn solid" href="#school">View projects</a><a class="btn" href="https://github.com/Jackisacar">GitHub</a></p>
+  </div>
 </header>
-<main>
-  <h2 id="about">about</h2>
-  <p>I program in Python and Java and I'm learning JavaScript. I write code for VEX robotics team 7187G, and for an engineering course I'm designing a system that recycles plastic. Outside of that I make games, websites and tools for playing with friends.</p>
 
-  <h2 id="projects">projects</h2>
-  <ul class="cards">
-    <li>
-      <img src="img/jepurady.png" alt="Jepurady start screen" loading="lazy">
-      <div class="body">
-        <h3>Jepurady</h3>
-        <p>A trivia game host that runs in the browser, with LaTeX math and images.</p>
-        <p class="tags">TypeScript · React</p>
-        <p class="links"><a href="https://jackisacar.github.io/jepurady/" aria-label="Play Jepurady">play</a><a href="https://github.com/Jackisacar/jepurady" aria-label="Jepurady code">code</a></p>
-      </div>
-    </li>
-    <li>
-      <img src="img/commons.webp" alt="A château lit up at night on The Commons Minecraft server" loading="lazy">
-      <div class="body">
-        <h3>The Commons</h3>
-        <p>Website for a winter break Minecraft server for friends.</p>
-        <p class="tags">JavaScript · HTML · CSS</p>
-        <p class="links"><a href="https://jackisacar.github.io/winter-smp-site/" aria-label="Visit The Commons">visit</a><a href="https://github.com/Jackisacar/winter-smp-site" aria-label="The Commons code">code</a></p>
-      </div>
-    </li>
-    <li>
-      <div class="body">
-        <h3>Party Game Hub</h3>
-        <p>A mobile-first site where one room plays four party games, with phones as buzzers and a shared team scoreboard.</p>
-        <p class="tags">JavaScript</p>
-      </div>
-    </li>
-    <li>
-      <div class="body">
-        <h3>Jack's Panel</h3>
-        <p>A Windows desktop app for running Minecraft servers on your own PC.</p>
-        <p class="tags">JavaScript · Electron</p>
-      </div>
-    </li>
-    <li>
-      <div class="body">
-        <h3>Lethal Launcher</h3>
-        <p>A Windows launcher for Lethal Company and its mod profiles.</p>
-        <p class="tags">C#</p>
-        <p class="links"><a href="https://github.com/Jackisacar/Lethal-Launcher" aria-label="Lethal Launcher code">code</a></p>
-      </div>
-    </li>
-    <li>
-      <div class="body">
-        <h3>Lethal Company Modpack</h3>
-        <p>A custom modpack, including some mods I made.</p>
-        <p class="tags">BepInEx</p>
-      </div>
-    </li>
-    <li>
-      <div class="body">
-        <h3>VEX 7187G</h3>
-        <p>The code that runs our competition robot.</p>
-        <p class="tags">Python</p>
-        <p class="links"><a href="https://github.com/Jackisacar/Vex_26-27" aria-label="VEX 7187G code">code</a></p>
-      </div>
-    </li>
-    <li>
-      <div class="body">
-        <h3>Plastic Recycling Center</h3>
-        <p>Research, design briefs and shredder design for turning local plastic waste into usable material.</p>
-        <p class="tags">Engineering</p>
-        <p class="links"><a href="https://github.com/Jackisacar/Engineering-portfolio" aria-label="Engineering portfolio documentation">docs</a></p>
-      </div>
-    </li>
-  </ul>
+<main class="wrap">
+  <section id="about">
+    <h2>about</h2>
+    <p>I program in Python and Java and I'm learning JavaScript. I write code for VEX robotics team 7187G, and for an engineering course I'm designing a system that recycles plastic. At home I build websites, desktop tools and games to play with friends.</p>
+  </section>
 
-  <h2 id="contact">contact</h2>
-  <p>Find me on <a href="https://github.com/Jackisacar">GitHub</a>.</p>
+  <section id="school">
+    <h2>school projects</h2>
+    <p class="lead">Coursework and competition.</p>
+    <ul class="cards">
+      <li>
+        <img class="diagram" src="img/Flowchart1.png" alt="Process flowchart: collect, identify, sort, clean, dry, break down, melt and form plastic" loading="lazy">
+        <div class="body">
+          <h3>Plastic Recycling Center</h3>
+          <p>Research, design briefs and shredder design for turning local plastic waste into usable material.</p>
+          <ul class="tags"><li>Engineering</li><li>CAD</li><li>Research</li></ul>
+          <p class="links"><a href="https://github.com/Jackisacar/Engineering-portfolio" aria-label="Recycling center documentation">documentation</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="body">
+          <h3>VEX 7187G</h3>
+          <p>The code that runs our competition robot.</p>
+          <ul class="tags"><li>Python</li><li>VEX V5</li><li>Robotics</li></ul>
+          <p class="links"><a href="https://github.com/Jackisacar/Vex_26-27" aria-label="VEX 7187G code">code</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="home">
+    <h2>home projects</h2>
+    <p class="lead">Web apps and tools built on my own time.</p>
+    <ul class="cards">
+      <li>
+        <img src="img/jepurady.png" alt="Jepurady start screen" loading="lazy">
+        <div class="body">
+          <h3>Jepurady</h3>
+          <p>A trivia game host that runs in the browser, with LaTeX math and images.</p>
+          <ul class="tags"><li>TypeScript</li><li>React</li></ul>
+          <p class="links"><a href="https://jackisacar.github.io/jepurady/" aria-label="Play Jepurady">play</a><a href="https://github.com/Jackisacar/jepurady" aria-label="Jepurady code">code</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="body">
+          <h3>Party Game Hub</h3>
+          <p>A mobile-first site where one room plays four party games, with phones as buzzers and a shared team scoreboard.</p>
+          <ul class="tags"><li>JavaScript</li><li>Web</li></ul>
+        </div>
+      </li>
+      <li>
+        <div class="body">
+          <h3>Jack's Panel</h3>
+          <p>A Windows desktop app for running Minecraft servers on your own PC.</p>
+          <ul class="tags"><li>JavaScript</li><li>Electron</li></ul>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="games">
+    <h2>games &amp; modding</h2>
+    <p class="lead">Things I made for playing with friends.</p>
+    <ul class="cards">
+      <li>
+        <img src="img/commons.webp" alt="A château lit up at night on The Commons Minecraft server" loading="lazy">
+        <div class="body">
+          <h3>The Commons</h3>
+          <p>Website for a winter break Minecraft server for friends.</p>
+          <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+          <p class="links"><a href="https://jackisacar.github.io/winter-smp-site/" aria-label="Visit The Commons">visit</a><a href="https://github.com/Jackisacar/winter-smp-site" aria-label="The Commons code">code</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="body">
+          <h3>Lethal Launcher</h3>
+          <p>A Windows launcher for Lethal Company and its mod profiles.</p>
+          <ul class="tags"><li>C#</li><li>.NET</li></ul>
+          <p class="links"><a href="https://github.com/Jackisacar/Lethal-Launcher" aria-label="Lethal Launcher code">code</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="body">
+          <h3>Lethal Company Modpack</h3>
+          <p>A custom modpack, including some mods I made.</p>
+          <ul class="tags"><li>BepInEx</li><li>Modding</li></ul>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>contact</h2>
+    <p>See my code and get in touch on <a href="https://github.com/Jackisacar">GitHub</a>.</p>
+  </section>
 </main>
-<footer>jackisacar.me</footer>
+
+<footer><div class="wrap">© 2026 Jack Clouse · jackisacar.me</div></footer>
+
+<script>
+  // Spotlight that follows the pointer across a card
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest('.cards > li');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--x', e.clientX - r.left + 'px');
+    card.style.setProperty('--y', e.clientY - r.top + 'px');
+  });
+</script>
 </body>
 </html>
