@@ -6,62 +6,113 @@
 <title>Jack Clouse</title>
 <meta name="description" content="Jack Clouse's projects: code, robotics and engineering.">
 <style>
-  :root { color-scheme: light dark; --line: light-dark(#d8d8d8, #383838); --accent: light-dark(#0759c7, #7db4ff); }
-  body { font: 1rem/1.6 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem; }
-  h1 { font-size: 2.25rem; margin: 0; }
-  h2 { margin-top: 2.5rem; }
+  :root { color-scheme: dark; --bg: #0d1117; --panel: #151b23; --line: #2b3440; --text: #d6dde6; --dim: #93a0ae; --accent: #4ade80; }
+  body { background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; max-width: 56rem; margin: 0 auto; padding: 2rem 1.25rem; }
+  h1, h2, h3, nav, .links, .tags, .prompt { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  h1 { font-size: clamp(2rem, 8vw, 3.25rem); margin: 0; color: #fff; }
+  h1::after { content: "_"; color: var(--accent); animation: blink 1s steps(1) infinite; }
+  h2 { margin: 3.5rem 0 1rem; font-size: 1.25rem; }
+  h2::before, .prompt::before { content: "$ "; color: var(--accent); }
+  h3 { margin: 0 0 .25rem; color: #fff; font-size: 1.05rem; }
   a { color: var(--accent); }
-  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); padding: 0; list-style: none; }
-  .cards li { border: 1px solid var(--line); border-radius: .6rem; padding: 1rem 1.25rem; }
-  .cards h3, .cards p { margin: 0 0 .5rem; }
-  .cards a { margin-right: 1rem; }
-  footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  nav a { margin-right: 1.25rem; }
+  header { padding: 3rem 0 0; }
+  .prompt { margin: 0; color: var(--dim); }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); padding: 0; list-style: none; }
+  .cards li { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; display: flex; flex-direction: column; }
+  .cards li:hover, .cards li:focus-within { border-color: var(--accent); }
+  .cards img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+  .body { padding: 1rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+  .body p { margin: 0 0 .75rem; }
+  .tags { color: var(--dim); font-size: .85rem; margin-top: auto !important; }
+  .links { margin: 0 !important; }
+  .links a { margin-right: 1rem; }
+  footer { margin-top: 3.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--dim); }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { h1::after { animation: none; } }
 </style>
 </head>
 <body>
+<nav aria-label="Page sections"><a href="#about">about</a><a href="#projects">projects</a><a href="#contact">contact</a></nav>
 <header>
+  <p class="prompt">whoami</p>
   <h1>Jack Clouse</h1>
   <p>I write code and build things. Who is JSON?</p>
 </header>
 <main>
-  <h2>What I do</h2>
-  <ul>
-    <li><strong>Programming:</strong> Python and Java, currently learning JavaScript.</li>
-    <li><strong>Robotics:</strong> code for VEX team 7187G.</li>
-    <li><strong>Engineering:</strong> designing a plastic recycling center for an engineering course.</li>
-  </ul>
+  <h2 id="about">about</h2>
+  <p>I program in Python and Java and I'm learning JavaScript. I write code for VEX robotics team 7187G, and for an engineering course I'm designing a system that recycles plastic. Outside of that I make games, websites and tools for playing with friends.</p>
 
-  <h2>Projects</h2>
+  <h2 id="projects">projects</h2>
   <ul class="cards">
     <li>
-      <h3>Jepurady</h3>
-      <p>A trivia game host that runs in the browser, with LaTeX math and images. Built with React and TypeScript.</p>
-      <a href="https://jackisacar.github.io/jepurady/" aria-label="Play Jepurady">Play</a>
-      <a href="https://github.com/Jackisacar/jepurady" aria-label="Jepurady code">Code</a>
+      <img src="img/jepurady.png" alt="Jepurady start screen" loading="lazy">
+      <div class="body">
+        <h3>Jepurady</h3>
+        <p>A trivia game host that runs in the browser, with LaTeX math and images.</p>
+        <p class="tags">TypeScript · React</p>
+        <p class="links"><a href="https://jackisacar.github.io/jepurady/" aria-label="Play Jepurady">play</a><a href="https://github.com/Jackisacar/jepurady" aria-label="Jepurady code">code</a></p>
+      </div>
     </li>
     <li>
-      <h3>The Commons</h3>
-      <p>Website for a winter break Minecraft server for friends.</p>
-      <a href="https://jackisacar.github.io/winter-smp-site/" aria-label="Visit The Commons">Visit</a>
-      <a href="https://github.com/Jackisacar/winter-smp-site" aria-label="The Commons code">Code</a>
+      <img src="img/commons.webp" alt="A château lit up at night on The Commons Minecraft server" loading="lazy">
+      <div class="body">
+        <h3>The Commons</h3>
+        <p>Website for a winter break Minecraft server for friends.</p>
+        <p class="tags">JavaScript · HTML · CSS</p>
+        <p class="links"><a href="https://jackisacar.github.io/winter-smp-site/" aria-label="Visit The Commons">visit</a><a href="https://github.com/Jackisacar/winter-smp-site" aria-label="The Commons code">code</a></p>
+      </div>
     </li>
     <li>
-      <h3>Lethal Launcher</h3>
-      <p>A Windows launcher for Lethal Company and its mod profiles, written in C#.</p>
-      <a href="https://github.com/Jackisacar/Lethal-Launcher" aria-label="Lethal Launcher code">Code</a>
+      <div class="body">
+        <h3>Party Game Hub</h3>
+        <p>A mobile-first site where one room plays four party games, with phones as buzzers and a shared team scoreboard.</p>
+        <p class="tags">JavaScript</p>
+      </div>
     </li>
     <li>
-      <h3>VEX 7187G</h3>
-      <p>Python code that runs our competition robot.</p>
-      <a href="https://github.com/Jackisacar/Vex_26-27" aria-label="VEX 7187G code">Code</a>
+      <div class="body">
+        <h3>Jack's Panel</h3>
+        <p>A Windows desktop app for running Minecraft servers on your own PC.</p>
+        <p class="tags">JavaScript · Electron</p>
+      </div>
     </li>
     <li>
-      <h3>Plastic Recycling Center</h3>
-      <p>Research, design briefs and shredder design for turning local plastic waste into usable material.</p>
-      <a href="https://github.com/Jackisacar/Engineering-portfolio" aria-label="Engineering portfolio documentation">Documentation</a>
+      <div class="body">
+        <h3>Lethal Launcher</h3>
+        <p>A Windows launcher for Lethal Company and its mod profiles.</p>
+        <p class="tags">C#</p>
+        <p class="links"><a href="https://github.com/Jackisacar/Lethal-Launcher" aria-label="Lethal Launcher code">code</a></p>
+      </div>
+    </li>
+    <li>
+      <div class="body">
+        <h3>Lethal Company Modpack</h3>
+        <p>A custom modpack, including some mods I made.</p>
+        <p class="tags">BepInEx</p>
+      </div>
+    </li>
+    <li>
+      <div class="body">
+        <h3>VEX 7187G</h3>
+        <p>The code that runs our competition robot.</p>
+        <p class="tags">Python</p>
+        <p class="links"><a href="https://github.com/Jackisacar/Vex_26-27" aria-label="VEX 7187G code">code</a></p>
+      </div>
+    </li>
+    <li>
+      <div class="body">
+        <h3>Plastic Recycling Center</h3>
+        <p>Research, design briefs and shredder design for turning local plastic waste into usable material.</p>
+        <p class="tags">Engineering</p>
+        <p class="links"><a href="https://github.com/Jackisacar/Engineering-portfolio" aria-label="Engineering portfolio documentation">docs</a></p>
+      </div>
     </li>
   </ul>
+
+  <h2 id="contact">contact</h2>
+  <p>Find me on <a href="https://github.com/Jackisacar">GitHub</a>.</p>
 </main>
-<footer><a href="https://github.com/Jackisacar">GitHub</a></footer>
+<footer>jackisacar.me</footer>
 </body>
 </html>
